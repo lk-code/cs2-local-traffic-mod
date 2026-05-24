@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+*.user
+
+# IDE
+.vs/
+.idea/
+*.suo
+
+# Toolchain / deploy artifacts
+*.dll
+*.pdb
+
+# OS
+.DS_Store
+Thumbs.db

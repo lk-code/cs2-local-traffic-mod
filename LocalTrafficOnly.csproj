@@ -1,0 +1,103 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Cities: Skylines 2 mod project.
+
+    Building this REQUIRES the official Colossal Order "Modding Toolchain", which is
+    installed together with the game and exposes two MSBuild variables:
+
+      $(CSII_TOOLPATH)  -> the toolchain directory (contains Mod.props / Mod.targets)
+      $(CSII_GAMEPATH)  -> the game install directory (…/Cities Skylines II)
+
+    Mod.props pulls in the correct game/Unity/Colossal/Harmony assembly references and
+    Mod.targets handles deployment to the local mods folder. The explicit <Reference>
+    block below is a fallback so the project still resolves the most important game
+    assemblies when only $(CSII_GAMEPATH) is set.
+  -->
+
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+  </PropertyGroup>
+
+  <!-- Toolchain props (no-op when the toolchain is not installed, e.g. on a CI box). -->
+  <Import Project="$(CSII_TOOLPATH)\Mod.props" Condition="'$(CSII_TOOLPATH)' != '' AND Exists('$(CSII_TOOLPATH)\Mod.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AssemblyName>LocalTrafficOnly</AssemblyName>
+    <RootNamespace>LocalTrafficOnly</RootNamespace>
+    <Title>Local Traffic Only</Title>
+    <Product>Local Traffic Only (Anliegerzone)</Product>
+    <Authors>lk-code</Authors>
+    <Version>0.1.0</Version>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <!--
+    Fallback references used when the toolchain props were not imported.
+    When Mod.props IS imported it already provides these (with the same names),
+    so we only add them when the toolchain is absent to avoid duplicates.
+  -->
+  <ItemGroup Condition="'$(CSII_TOOLPATH)' == '' AND '$(CSII_GAMEPATH)' != ''">
+    <Reference Include="Game">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\Game.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Colossal.Core">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\Colossal.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Colossal.Logging">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\Colossal.Logging.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Colossal.IO.AssetDatabase">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\Colossal.IO.AssetDatabase.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Colossal.Localization">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\Colossal.Localization.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Colossal.UI.Binding">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\Colossal.UI.Binding.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Colossal.Mathematics">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\Colossal.Mathematics.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Entities">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\Unity.Entities.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Collections">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\Unity.Collections.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Mathematics">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\Unity.Mathematics.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Burst">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\Unity.Burst.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(CSII_GAMEPATH)\Cities2_Data\Managed\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Toolchain targets (deployment). No-op when the toolchain is not installed. -->
+  <Import Project="$(CSII_TOOLPATH)\Mod.targets" Condition="'$(CSII_TOOLPATH)' != '' AND Exists('$(CSII_TOOLPATH)\Mod.targets')" />
+
+</Project>

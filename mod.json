@@ -1,0 +1,15 @@
+{
+  "Id": "LocalTrafficOnly",
+  "DisplayName": "Local Traffic Only",
+  "ShortDescription": "Mark streets as resident-access-only. Connected marked streets form a zone; vehicles may only enter if their trip starts or ends inside it. City and emergency vehicles are always exempt.",
+  "LongDescription": "Local Traffic Only (German: \"Anliegerzone\") adds a road upgrade that flags streets as resident-access-only. Connected flagged streets automatically form a zone (flood-fill over shared nodes). A vehicle may only path through a zone street if its trip's origin OR destination lies inside that same zone. Police, ambulances, fire engines, garbage trucks, hearses, maintenance/post/park vehicles and all public transit are always exempt. Private cars, delivery trucks and taxis must obey the restriction. The flag persists with the savegame; zones are rebuilt on every load.",
+  "Authors": "lk-code",
+  "Version": "0.1.0",
+  "Tags": [
+    "Code Mod",
+    "Roads",
+    "Traffic"
+  ],
+  "ForumLink": "",
+  "Screenshots": []
+}
